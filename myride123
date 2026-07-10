@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Ride — Pithoragarh Taxi Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#16302a;
+    --pine-deep:#0e211c;
+    --stone:#efe9dc;
+    --stone-dim:#ded5c0;
+    --marigold:#e8a23a;
+    --sunrise:#d9643a;
+    --ink:#12201b;
+    --paper:#faf7ef;
+    --line: rgba(18,32,27,0.12);
+    --ok:#4caf7d;
+    --bad:#d9643a;
+    --shadow-soft:0 14px 34px -18px rgba(14,33,28,0.28);
+    --shadow-lift:0 20px 40px -16px rgba(14,33,28,0.4);
+    --ease:cubic-bezier(.22,.85,.32,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes riseIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+    .reveal{opacity:0; transform:translateY(16px);}
+    .reveal.in-view{animation:riseIn .7s var(--ease) forwards;}
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6vw;
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,247,239,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:900;
+    font-size:1.4rem;
+    color:var(--pine-deep);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .mark{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--sunrise);
+    box-shadow:0 0 0 4px rgba(217,100,58,0.18);
+  }
+  .call-pill{
+    background:var(--pine-deep); color:var(--stone);
+    padding:10px 18px; border-radius:100px;
+    font-size:0.85rem; font-weight:600;
+    text-decoration:none;
+    display:flex; align-items:center; gap:8px;
+    transition:transform .2s ease;
+  }
+  .call-pill:hover{transform:translateY(-2px); box-shadow:var(--shadow-soft);}
+
+  .hero{
+    position:relative;
+    padding:64px 6vw 40px;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(232,162,58,0.16), transparent 45%),
+      linear-gradient(180deg, var(--paper) 0%, var(--stone) 100%);
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center;
+    max-width:1180px; margin:0 auto;
+  }
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--sunrise); font-weight:700; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--sunrise);}
+  h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    color:var(--pine-deep);
+    line-height:1.05;
+    margin-bottom:20px;
+  }
+  h1 em{
+    font-style:italic; color:var(--sunrise);
+  }
+  .sub{
+    font-size:1.08rem; color:#3b473f; max-width:46ch; margin-bottom:32px;
+  }
+  .hero-stats{
+    display:flex; gap:34px; margin-top:36px; flex-wrap:wrap;
+  }
+  .stat b{
+    font-family:'Fraunces', serif; font-size:1.5rem; color:var(--pine-deep); display:block;
+  }
+  .stat span{font-size:0.8rem; color:#5a6660;}
+
+  .route-card{
+    background:var(--pine-deep);
+    border-radius:22px;
+    padding:34px 28px;
+    color:var(--stone);
+    position:relative;
+    box-shadow:0 24px 60px -20px rgba(14,33,28,0.55);
+  }
+  .route-card .tag{
+    font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--marigold); font-weight:700; margin-bottom:14px; display:block;
+  }
+  .route-line{
+    position:relative; padding-left:26px; margin:22px 0;
+  }
+  .route-line::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:repeating-linear-gradient(to bottom, var(--marigold) 0 6px, transparent 6px 12px);
+  }
+  .route-pt{
+    position:relative; padding:10px 0; font-weight:600; font-size:1.02rem;
+  }
+  .route-pt::before{
+    content:''; position:absolute; left:-26px; top:16px; width:10px; height:10px;
+    border-radius:50%; background:var(--paper); border:2px solid var(--marigold);
+  }
+  .route-pt small{display:block; font-weight:400; color:#b9c4bd; font-size:0.78rem; margin-top:2px;}
+
+  section{padding:70px 6vw;}
+  .section-head{max-width:640px; margin:0 auto 44px; text-align:center;}
+  .section-head .eyebrow{justify-content:center;}
+  .section-head .eyebrow::before,.section-head .eyebrow::after{content:''; width:24px; height:1px; background:var(--sunrise);}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem); color:var(--pine-deep);}
+  .section-head p{color:#4c5750; margin-top:12px;}
+
+  .booking{
+    background:var(--pine);
+    color:var(--stone);
+    border-radius:28px;
+    max-width:1180px; margin:0 auto;
+    padding:48px 6vw;
+  }
+  .booking .section-head h2, .booking .section-head p{color:var(--stone);}
+  .booking .section-head p{color:#c6d1c9;}
+
+  .step-form{
+    max-width:480px; margin:0 auto 40px;
+    background:rgba(250,247,239,0.06);
+    border:1px solid rgba(250,247,239,0.18);
+    border-radius:18px;
+    padding:26px;
+  }
+  .step-form label{
+    display:block; font-size:0.82rem; font-weight:700; letter-spacing:0.04em;
+    text-transform:uppercase; color:var(--marigold); margin-bottom:8px;
+  }
+  .phone-row{display:flex; gap:10px;}
+  .phone-row span{
+    display:flex; align-items:center; padding:0 14px; border-radius:12px;
+    background:rgba(250,247,239,0.1); font-weight:700; color:var(--stone);
+  }
+  input[type="text"], input[type="tel"], select{
+    flex:1; padding:14px 16px; border-radius:12px; border:1px solid rgba(250,247,239,0.25);
+    background:rgba(250,247,239,0.08); color:var(--stone); font-size:1rem; font-family:inherit;
+    outline:none; transition:border-color .2s ease, background .2s ease;
+    width:100%;
+  }
+  select{cursor:pointer;}
+  select option{color:var(--ink); background:var(--paper);}
+  input::placeholder{color:#9fb0a6;}
+  input:focus{border-color:var(--marigold); background:rgba(250,247,239,0.14); box-shadow:0 0 0 4px rgba(232,162,58,0.16);}
+  .name-field{margin-bottom:16px;}
+
+  .ride-type-group{display:flex; gap:10px;}
+  .ride-type-btn{
+    flex:1; text-align:left; padding:14px 14px; border-radius:12px;
+    border:1px solid rgba(250,247,239,0.25);
+    background:rgba(250,247,239,0.08); color:var(--stone);
+    font-family:inherit; font-weight:700; font-size:0.88rem;
+    cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .ride-type-btn:hover{background:rgba(250,247,239,0.14); transform:translateY(-2px);}
+  .ride-type-btn.active{box-shadow:0 10px 24px -10px rgba(232,162,58,0.55);}
+  .ride-type-btn .rt-sub{display:block; font-size:0.72rem; font-weight:500; color:#a9b8ae; margin-top:3px;}
+  .ride-type-btn.active{background:var(--marigold); color:var(--pine-deep); border-color:var(--marigold);}
+  .ride-type-btn.active .rt-sub{color:rgba(18,32,27,0.7);}
+  @media (max-width:420px){ .ride-type-group{flex-direction:column;} }
+
+  .hint{font-size:0.78rem; color:#a9b8ae; margin-top:10px;}
+  .status-msg{
+    margin-top:14px; font-size:0.85rem; font-weight:600; min-height:18px;
+  }
+  .status-msg.ok{color:#8fd6a8;}
+  .status-msg.err{color:#f0a597;}
+
+  .loc-btn{
+    flex:none; width:52px;
+    background:rgba(232,162,58,0.16);
+    border:1px solid rgba(232,162,58,0.4);
+    border-radius:12px;
+    font-size:1.15rem;
+    cursor:pointer;
+    color:var(--marigold);
+    transition:transform .2s ease, background .2s ease;
+  }
+  .loc-btn:hover{background:rgba(232,162,58,0.3); transform:translateY(-2px);}
+  .loc-btn:disabled{opacity:0.5; cursor:wait; transform:none;}
+  .locked-note{
+    text-align:center; font-size:0.82rem; color:var(--marigold); margin-top:18px; font-weight:600;
+  }
+
+  .why-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:22px; max-width:1180px; margin:0 auto;
+  }
+  .why-card{
+    padding:26px 22px; border:1px solid var(--line); border-radius:18px;
+    background:var(--stone); position:relative; overflow:hidden;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+  }
+  .why-card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--sunrise), var(--marigold));
+    transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease);
+  }
+  .why-card:hover{
+    transform:translateY(-6px); box-shadow:var(--shadow-soft); border-color:rgba(217,100,58,0.3);
+  }
+  .why-card:hover::before{transform:scaleX(1);}
+  .why-card .num{
+    font-family:'Fraunces', serif; font-size:1.6rem; color:var(--sunrise); margin-bottom:10px; display:block;
+  }
+  .why-card h3{font-size:1.02rem; margin-bottom:8px; color:var(--pine-deep);}
+  .why-card p{font-size:0.86rem; color:#4c5750;}
+
+  footer{
+    background:var(--pine-deep); color:#c6d1c9; padding:40px 6vw; text-align:center;
+    font-size:0.85rem;
+  }
+  footer .brand{color:var(--stone); justify-content:center; margin-bottom:10px;}
+  footer a.wa{color:var(--marigold); font-weight:700; text-decoration:none;}
+  .footer-links{margin-top:16px; display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+
+  .fab{
+    position:fixed; bottom:22px; right:22px; z-index:60;
+    background:#25D366; color:#fff; width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px -8px rgba(0,0,0,0.4);
+    text-decoration:none; font-size:1.5rem;
+  }
+
+  .proceed-btn{
+    width:100%; margin-top:18px; padding:15px 20px;
+    border:none; border-radius:12px; cursor:pointer;
+    background:var(--marigold); color:var(--pine-deep);
+    font-family:inherit; font-weight:800; font-size:0.98rem;
+    letter-spacing:0.01em;
+    opacity:0.45; pointer-events:none;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .proceed-btn.active{opacity:1; pointer-events:auto;}
+  .proceed-btn.active:hover{transform:translateY(-2px);}
+  .proceed-btn .arrow{margin-left:6px;}
+  .otp-btn{
+    width:100%; margin-top:10px; padding:13px 16px;
+    border:none; border-radius:12px; cursor:pointer;
+    background:var(--marigold); color:var(--pine-deep);
+    font-family:inherit; font-weight:800; font-size:0.88rem;
+    letter-spacing:0.01em;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .otp-btn:hover{transform:translateY(-2px);}
+  .otp-btn:disabled{opacity:0.55; cursor:wait; transform:none;}
+  .or-divider{
+    text-align:center; font-size:0.75rem; color:#9fb0a6; letter-spacing:0.1em;
+    text-transform:uppercase; margin:22px 0 4px;
+  }
+
+  .admin-link{
+    display:inline-block; font-size:0.75rem; color:#7a8880;
+    text-decoration:none; border-bottom:1px dashed #7a8880; opacity:0.7;
+  }
+  .admin-link:hover{opacity:1;}
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(14,33,28,0.6);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+    overflow-y:auto;
+  }
+  .modal-overlay.open{display:flex;}
+  @media (prefers-reduced-motion: no-preference){
+    @keyframes modalIn{from{opacity:0; transform:translateY(10px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);}}
+    .modal-overlay.open .modal-box{animation:modalIn .3s var(--ease);}
+  }
+  .modal-box{
+    background:var(--paper); border-radius:18px; padding:30px; max-width:460px; width:100%;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,0.5);
+    margin:auto;
+  }
+  .modal-box h3{color:var(--pine-deep); margin-bottom:6px;}
+  .modal-box p.mnote{font-size:0.82rem; color:#5a6660; margin-bottom:18px;}
+  .modal-box input[type="password"], .modal-box input[type="tel"], .modal-box input[type="text"], .modal-box input[type="file"]{
+    width:100%; padding:13px 16px; border-radius:10px; border:1px solid var(--line);
+    background:#fff; color:var(--ink); font-size:1rem; margin-bottom:10px; outline:none;
+    font-family:inherit;
+  }
+  .modal-box input[type="file"]{padding:10px 12px; font-size:0.85rem;}
+  .modal-box input:focus{border-color:var(--sunrise);}
+  .modal-box label.mini-label{
+    display:block; font-size:0.72rem; font-weight:700; letter-spacing:0.05em;
+    text-transform:uppercase; color:#5a6660; margin-bottom:6px;
+  }
+  .modal-actions{display:flex; gap:10px; margin-top:14px;}
+  .modal-actions button{
+    flex:1; padding:12px; border-radius:10px; border:none; cursor:pointer;
+    font-family:inherit; font-weight:700; font-size:0.9rem;
+  }
+  .btn-primary{background:var(--pine-deep); color:var(--stone);}
+  .btn-ghost{background:transparent; border:1px solid var(--line) !important; color:var(--pine-deep);}
+  .modal-err{color:var(--sunrise); font-size:0.82rem; margin-bottom:8px; min-height:16px; font-weight:600;}
+  .modal-ok{color:#2e7d52; font-size:0.82rem; margin-bottom:8px; min-height:16px; font-weight:600;}
+
+  .admin-panel{
+    max-width:960px; width:96vw; max-height:86vh; overflow:auto;
+  }
+  .admin-panel table{width:100%; border-collapse:collapse; margin-top:16px; font-size:0.86rem;}
+  .admin-panel th, .admin-panel td{
+    text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top;
+  }
+  .admin-panel th{color:#5a6660; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;}
+  .admin-panel a.call-lead{color:var(--sunrise); font-weight:700; text-decoration:none;}
+  .empty-leads{padding:30px 0; text-align:center; color:#7a8880; font-size:0.9rem;}
+
+  .map-pin-link{
+    display:inline-block; margin-top:4px; font-size:0.76rem; font-weight:700;
+    color:#2050a8; text-decoration:none;
+  }
+  .map-pin-link:hover{text-decoration:underline;}
+  .map-nav-link{
+    display:inline-block; padding:8px 14px; border-radius:8px; font-size:0.78rem;
+    font-weight:700; text-decoration:none; background:#2050a8; color:#fff; white-space:nowrap;
+  }
+  .map-nav-link:hover{opacity:0.9;}
+
+  .panel-tabs{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap;}
+  .panel-tab{
+    padding:8px 16px; border-radius:100px; border:1px solid var(--line);
+    background:transparent; cursor:pointer; font-family:inherit; font-weight:700;
+    font-size:0.8rem; color:#5a6660;
+  }
+  .panel-tab.active{background:var(--pine-deep); color:var(--stone); border-color:var(--pine-deep);}
+  .main-tabs .panel-tab{font-size:0.86rem; padding:10px 20px;}
+
+  .badge{
+    display:inline-block; padding:4px 10px; border-radius:100px; font-size:0.72rem;
+    font-weight:700; letter-spacing:0.03em; text-transform:uppercase; border:1px solid transparent;
+  }
+  .badge-pending{background:rgba(232,162,58,0.16); color:#a8721e; border-color:rgba(232,162,58,0.3);}
+  .badge-accepted{background:rgba(76,175,125,0.16); color:#2e7d52; border-color:rgba(76,175,125,0.3);}
+  .badge-rejected{background:rgba(217,100,58,0.16); color:#b74a26; border-color:rgba(217,100,58,0.3);}
+  .badge-approved{background:rgba(76,175,125,0.16); color:#2e7d52; border-color:rgba(76,175,125,0.3);}
+  .badge-progress{background:rgba(58,120,232,0.16); color:#2050a8; border-color:rgba(58,120,232,0.3);}
+
+  .driver-row-actions{display:flex; gap:8px;}
+  .btn-accept, .btn-reject{
+    padding:8px 14px; border-radius:8px; border:none; cursor:pointer;
+    font-family:inherit; font-weight:700; font-size:0.78rem; white-space:nowrap;
+  }
+  .btn-accept{background:var(--ok); color:#fff;}
+  .btn-reject{background:var(--bad); color:#fff;}
+
+  .veh-thumb{
+    width:56px;
+    height:56px;
+    border-radius:10px;
+    object-fit:cover;
+    border:1px solid var(--line);
+}
+
+.zoom-img{
+    cursor:pointer;
+    transition:.25s;
+}
+
+.zoom-img:hover{
+    transform:scale(1.08);
+}
+
+#imageZoom{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.92);
+    z-index:999999;
+    justify-content:center;
+    align-items:center;
+}
+
+#imageZoom img{
+    max-width:90%;
+    max-height:90%;
+    transform:scale(1);
+    transition:.2s;
+    cursor:zoom-in;
+}
+
+#closeZoom{
+    position:absolute;
+    top:20px;
+    right:35px;
+    font-size:40px;
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.no-thumb{
+    width:56px;
+    height:56px;
+    border-radius:10px;
+    background:var(--stone-dim);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.7rem;
+    color:#7a8880;
+}
+
+.reg-preview{
+    display:none;
+    width:88px;
+    height:88px;
+    object-fit:cover;
+    border-radius:12px;
+    border:1px solid rgba(250,247,239,0.3);
+    margin-top:8px;
+    margin-bottom:6px;
+    background:rgba(250,247,239,0.06);
+}
+  .booking-status-card{
+    border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:14px;
+    background:var(--stone);
+  }
+  .booking-status-card .bs-top{
+    display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+  }
+  .booking-status-card .bs-route{font-size:0.9rem; color:var(--pine-deep); font-weight:700;}
+  .booking-status-card .bs-time{font-size:0.75rem; color:#7a8880; margin-top:2px;}
+  .driver-info-card{
+    display:flex; gap:14px; align-items:center; margin-top:14px;
+    padding:14px; border-radius:12px; background:var(--pine-deep); color:var(--stone);
+  }
+  .driver-info-card .di-photos{display:flex; gap:8px;}
+  .driver-info-card .di-photos img, .driver-info-card .di-photos .no-thumb{
+    width:64px; height:64px; border-radius:12px; object-fit:cover; border:1px solid rgba(250,247,239,0.25);
+  }
+  .driver-info-card .di-photos .no-thumb{background:rgba(250,247,239,0.1); color:#c6d1c9;}
+  .driver-info-card .di-text b{display:block; font-family:'Fraunces', serif; font-size:1.02rem;}
+  .plate-badge{
+    display:inline-block; margin-top:6px; padding:5px 12px; border-radius:6px;
+    background:var(--marigold); color:var(--pine-deep); font-weight:800; letter-spacing:0.04em;
+    font-size:0.85rem;
+  }
+  .fare-badge{
+    display:inline-block; margin-top:6px; padding:4px 10px; border-radius:100px;
+    background:rgba(76,175,125,0.16); color:#2e7d52; font-weight:800; font-size:0.78rem;
+  }
+
+  /* ---- Available drivers (customer booking) ---- */
+  .driver-card-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:12px;
+  }
+  .driver-pick-card{
+    background:rgba(250,247,239,0.06); border:1px solid rgba(250,247,239,0.22); border-radius:14px;
+    padding:12px; cursor:pointer; transition:border-color .2s ease, background .2s ease, transform .2s ease;
+    text-align:left;
+  }
+  .driver-pick-card:hover{background:rgba(250,247,239,0.12); transform:translateY(-2px);}
+  .driver-pick-card.selected{border-color:var(--marigold); background:rgba(232,162,58,0.14);}
+  .driver-pick-card .dpc-photo{
+    width:100%; height:96px; object-fit:cover; border-radius:10px; margin-bottom:8px;
+    border:1px solid rgba(250,247,239,0.2); background:rgba(250,247,239,0.08);
+  }
+  .driver-pick-card .dpc-name{font-family:'Fraunces', serif; font-weight:700; font-size:0.96rem; color:var(--stone);}
+  .driver-pick-card .dpc-meta{font-size:0.74rem; color:#c6d1c9; margin-top:2px;}
+  .driver-pick-card .dpc-pick-tag{
+    margin-top:8px; font-size:0.72rem; font-weight:700; color:var(--marigold);
+  }
+  .driver-pick-card.selected .dpc-pick-tag::after{content:' ✓ Chuna gaya';}
+  .driver-pick-card:not(.selected) .dpc-pick-tag::after{content:' → Chunein';}
+  .no-drivers-note{
+    grid-column:1/-1; font-size:0.82rem; color:#a9b8ae; padding:8px 2px;
+  }
+
+  /* ---- Driver duty box ---- */
+  .duty-box{
+    border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:14px; background:var(--stone);
+  }
+  .duty-top{display:flex; align-items:center; justify-content:space-between; gap:14px;}
+  .duty-label{display:block; font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:#7a8880; font-weight:700;}
+  .duty-status-text{display:block; font-family:'Fraunces', serif; font-size:1.2rem; font-weight:700; color:var(--bad); margin-top:2px;}
+  .duty-status-text.on{color:var(--ok);}
+  .duty-toggle{
+    flex:none; width:58px; height:32px; border-radius:100px; border:none; cursor:pointer;
+    background:#c9c1ab; position:relative; transition:background .2s ease;
+  }
+  .duty-toggle[aria-pressed="true"]{background:var(--ok);}
+  .duty-toggle-knob{
+    position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%;
+    background:#fff; transition:left .2s ease; box-shadow:0 1px 3px rgba(0,0,0,0.3);
+  }
+  .duty-toggle[aria-pressed="true"] .duty-toggle-knob{left:29px;}
+  .duty-fields{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+  .duty-fields input[type="text"]{color:var(--ink); background:rgba(255,255,255,0.6); border-color:var(--line);}
+  .duty-fields input::placeholder{color:#8a9690;}
+  .duty-box .loc-btn{color:var(--sunrise);}
+  @media (max-width:520px){ .duty-fields{grid-template-columns:1fr;} }
+
+  .confirm-box{
+    text-align:center; max-width:440px;
+    background:linear-gradient(180deg, var(--paper) 0%, var(--stone) 100%);
+    border:1px solid var(--line);
+  }
+  .confirm-icon{font-size:2.2rem; margin-bottom:6px;}
+  .confirm-box h3{font-size:1.5rem; color:var(--pine-deep); margin-bottom:14px;}
+  .confirm-msg{font-size:0.96rem; color:#3b473f; line-height:1.65; margin-bottom:20px;}
+  .confirm-number-box{
+    background:var(--pine-deep); border-radius:14px; padding:18px; margin-bottom:18px;
+  }
+  .confirm-label{
+    display:block; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--marigold); font-weight:700; margin-bottom:8px;
+  }
+  .confirm-number{
+    font-family:'Fraunces', serif; font-size:1.35rem; font-weight:700; color:var(--stone);
+    text-decoration:none;
+  }
+  .confirm-footline{font-size:0.85rem; color:#5a6660; font-style:italic; margin-bottom:6px;}
+
+  @media (max-width: 880px){
+    .hero-inner{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="mark"></span> My Ride</div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Pithoragarh · Delhi · Uttarakhand</div>
+      <h1>Pahaad se plains tak, <em>bharosemand</em> sawari.</h1>
+      <p class="sub">My Ride Pithoragarh aur Delhi ke beech aane-jaane wali taxi service hai — aur poore Uttarakhand ke Himalayi safar ke liye bhi. Apni pickup aur drop location darj karein, booking seedhe hamare paas pahunch jayegi.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>Pickup·Drop</b><span>Apni jagah khud darj karein</span></div>
+        <div class="stat"><b>1 Tap</b><span>In-app booking</span></div>
+        <div class="stat"><b>24×7</b><span>Driver sampark</span></div>
+      </div>
+    </div>
+    <div class="route-card">
+      <span class="tag">Aaj ka safar</span>
+      <div class="route-line">
+        <div class="route-pt">Pithoragarh<small>Uttarakhand ka pahaadi zila</small></div>
+        <div class="route-pt">Haldwani / Kathgodam<small>Pahaad se maidaan ka mor</small></div>
+        <div class="route-pt">Delhi<small>Rajdhani, seedhi sadak se</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="booking">
+  <div class="booking">
+    <div class="section-head">
+      <div class="eyebrow">Booking</div>
+      <h2>Apni details aur pickup-drop location darj karein</h2>
+      <p>Naam, number, pickup aur drop location bharein — chahe to 📍 button se apni current location apne aap bhar sakte hain. Pickup bharte hi wahan duty par maujood drivers ki photo, gaadi number aur aaj ka kiraya dikhega — chahe to koi ek driver chun lein. Book button dabate hi aapki booking request seedhe hamari list mein chali jayegi — driver usse accept karke aapse sampark karega.</p>
+    </div>
+
+    <div class="step-form">
+      <div class="name-field">
+        <label for="custPhone">Mobile number</label>
+        <div class="phone-row">
+          <span>+91</span>
+          <input type="tel" id="custPhone" maxlength="10" inputmode="numeric" placeholder="10 ank ka number" autocomplete="tel">
+        </div>
+        <button type="button" class="otp-btn" id="sendOtpBtn">📩 OTP bhejein</button>
+        <div id="otpRow" style="display:none; margin-top:12px;">
+          <input type="text" id="otpInput" maxlength="6" inputmode="numeric" placeholder="6 ank ka OTP" style="width:100%; margin-bottom:10px;">
+          <button type="button" class="otp-btn" id="verifyOtpBtn">✔ OTP verify karein</button>
+        </div>
+        <div class="status-msg" id="otpStatusMsg"></div>
+        <div class="hint">Pehle apna mobile number OTP se verify karein — uske baad baaki booking details khulengi.</div>
+        <div id="recaptcha-container"></div>
+      </div>
+
+      <div id="bookingDetailsWrap" style="display:none;">
+        <div class="name-field">
+          <label for="custName">Aapka naam</label>
+          <input type="text" id="custName" placeholder="Jaise: Rahul Singh" autocomplete="name">
+        </div>
+
+        <div class="name-field">
+          <label>Booking type</label>
+          <div class="ride-type-group" id="rideTypeGroup">
+            <button type="button" class="ride-type-btn" data-ridetype="sawari">
+              Sawari
+              <span class="rt-sub">Sirf apni seat book karein</span>
+            </button>
+            <button type="button" class="ride-type-btn" data-ridetype="full">
+              Poori Gadi
+              <span class="rt-sub">Poori gaadi akele book karein</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="name-field">
+          <label for="pickupLocation">Pickup location</label>
+          <div class="phone-row">
+            <input type="text" id="pickupLocation" placeholder="Jaise: Bus Stand, Pithoragarh">
+            <button type="button" class="loc-btn" id="useLocationBtn" title="Meri current location bhare">📍</button>
+          </div>
+          <div class="status-msg" id="locStatusMsg"></div>
+        </div>
+
+        <div class="name-field" id="availableDriversWrap" style="display:none;">
+          <label>Available drivers</label>
+          <div id="availableDriversBox" class="driver-card-grid"></div>
+        </div>
+
+        <div class="name-field">
+          <label for="dropLocation">Drop location</label>
+          <input type="text" id="dropLocation" placeholder="Jaise: Kashipur, Uttarakhand">
+        </div>
+
+        <div class="name-field">
+          <label for="custSeats">Kitni sawari hain (seats)</label>
+          <select id="custSeats">
+            <option value="">Seat/sawari chunein</option>
+            <option value="1">1 sawari</option>
+            <option value="2">2 sawari</option>
+            <option value="3">3 sawari</option>
+            <option value="4">4 sawari</option>
+            <option value="5">5 sawari</option>
+            <option value="6">6 sawari</option>
+            <option value="7">7 sawari</option>
+            <option value="8+">8 ya usse zyada</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status-msg" id="statusMsg"></div>
+      <div class="hint" id="phoneHintNote">Yeh number sirf driver se sampark aur booking confirm karne ke liye istemal hoga.</div>
+      <button class="proceed-btn" id="proceedBtn">Booking bhejein <span class="arrow">→</span></button>
+    </div>
+    <div class="locked-note" id="lockedNote">Booking bhejne ke liye pehle mobile number OTP se verify karein, fir baaki details (booking type, naam, pickup, drop, seats) bharein ↑</div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-head">
+    <div class="eyebrow">Kyun My Ride</div>
+    <h2>Pahaadi raaston ka anubhav rakhne wale drivers</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal"><span class="num">01</span><h3>Local drivers</h3><p>Pithoragarh ke ghumaavdaar raaston ke jaankaar, saal-bhar ka anubhav.</p></div>
+    <div class="why-card reveal" style="animation-delay:.08s"><span class="num">02</span><h3>Seedha sampark</h3><p>Booking seedhe app mein jaati hai — koi call center, koi wait nahi.</p></div>
+    <div class="why-card reveal" style="animation-delay:.16s"><span class="num">03</span><h3>Saaf gaadiyan</h3><p>Har safar se pehle gaadi ki safai aur checking.</p></div>
+    <div class="why-card reveal" style="animation-delay:.24s"><span class="num">04</span><h3>Tay kiraya</h3><p>Booking accept hote hi kiraya driver ke saath confirm ho jata hai.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">My Ride</div>
+  <p>Pithoragarh · Uttarakhand</p>
+  <div class="footer-links">
+    <a href="#" class="admin-link" id="statusOpenLink">Meri booking check karein</a>
+    <a href="admin.html" class="admin-link" id="adminOpenLink" target="_blank" rel="noopener">Admin login</a>
+    <a href="#" class="admin-link" id="driverOpenLink">Driver login</a>
+  </div>
+</footer>
+
+
+<!-- Driver login / register -->
+<div class="modal-overlay" id="driverLoginOverlay">
+  <div class="modal-box">
+    <h3>Driver</h3>
+    <p class="mnote">Pehli baar aaye hain? "Naya driver" tab se registration bhejein. Admin approve karega, uske baad yahin se login karke bookings dekh sakte hain.</p>
+
+    <div class="panel-tabs" id="driverAuthTabs">
+      <button class="panel-tab active" data-dtab="login">Login</button>
+      <button class="panel-tab" data-dtab="register">Naya driver</button>
+    </div>
+
+    <div id="driverLoginTab" style="margin-top:16px;">
+      <div class="modal-err" id="driverLoginErr"></div>
+      <label class="mini-label" for="driverLoginMobile">Mobile number</label>
+      <input type="tel" id="driverLoginMobile" maxlength="10" inputmode="numeric" placeholder="10 ank ka number">
+      <button type="button" class="otp-btn" id="driverLoginSendOtpBtn">📩 OTP bhejein</button>
+      <div id="driverLoginOtpRow" style="display:none; margin-top:12px;">
+        <input type="text" id="driverLoginOtpInput" maxlength="6" inputmode="numeric" placeholder="6 ank ka OTP" style="width:100%;">
+        <button type="button" class="otp-btn" id="driverLoginVerifyOtpBtn">✔ OTP verify karein</button>
+      </div>
+      <div class="status-msg" id="driverLoginOtpMsg"></div>
+      <div id="recaptcha-container-driver-login"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="driverCancelBtn">Cancel</button>
+        <button class="btn-primary" id="driverLoginSubmitBtn">Login</button>
+      </div>
+    </div>
+
+    <div id="driverRegisterTab" style="display:none; margin-top:16px;">
+      <div class="modal-err" id="driverRegisterErr"></div>
+      <div class="modal-ok" id="driverRegisterOk"></div>
+      <label class="mini-label" for="driverRegName">Naam</label>
+      <input type="text" id="driverRegName" placeholder="Aapka naam">
+      <label class="mini-label" for="driverRegMobile">Mobile number</label>
+      <input type="tel" id="driverRegMobile" maxlength="10" inputmode="numeric" placeholder="10 ank ka number">
+      <button type="button" class="otp-btn" id="driverRegSendOtpBtn">📩 OTP bhejein</button>
+      <div id="driverRegOtpRow" style="display:none; margin-top:12px;">
+        <input type="text" id="driverRegOtpInput" maxlength="6" inputmode="numeric" placeholder="6 ank ka OTP" style="width:100%;">
+        <button type="button" class="otp-btn" id="driverRegVerifyOtpBtn">✔ OTP verify karein</button>
+      </div>
+      <div class="status-msg" id="driverRegOtpMsg"></div>
+      <div id="recaptcha-container-driver-reg"></div>
+      <label class="mini-label" for="driverRegSeats">Seat capacity</label>
+      <input type="text" id="driverRegSeats" inputmode="numeric" placeholder="Jaise: 4">
+      <label class="mini-label" for="driverRegVehicleNumber">Gaadi ka number plate</label>
+      <input type="text" id="driverRegVehicleNumber" placeholder="Jaise: UK04 AB 1234" style="text-transform:uppercase;">
+      <label class="mini-label" for="driverRegDriverPhoto">Aapki (driver ki) photo</label>
+      <input type="file" id="driverRegDriverPhoto" accept="image/*">
+      <img class="reg-preview zoom-img" id="driverRegDriverPhotoPreview" alt="Preview">
+      <label class="mini-label" for="driverRegPhoto">Gaadi ki photo</label>
+      <input type="file" id="driverRegPhoto" accept="image/*">
+      <img class="reg-preview zoom-img" id="driverRegPhotoPreview" alt="Preview">
+<div class="form-group">
+    <label class="mini-label">Vehicle Front Photo</label>
+    <input type="file" id="driverRegVehicleFront" accept="image/*">
+    <img class="reg-preview zoom-img" id="driverRegVehicleFrontPreview" alt="Preview">
+</div>
+
+<div class="form-group">
+    <label class="mini-label">Vehicle Back Photo</label>
+    <input type="file" id="driverRegVehicleBack" accept="image/*">
+    <img class="reg-preview zoom-img" id="driverRegVehicleBackPreview" alt="Preview">
+</div>
+<label class="mini-label" for="driverRegRCFront">RC (Registration Certificate) - Front</label>
+<input type="file" id="driverRegRCFront" accept="image/*,.pdf">
+<img class="reg-preview zoom-img" id="driverRegRCFrontPreview" alt="Preview">
+
+<label class="mini-label" for="driverRegRCBack">RC (Registration Certificate) - Back</label>
+<input type="file" id="driverRegRCBack" accept="image/*,.pdf">
+<img class="reg-preview zoom-img" id="driverRegRCBackPreview" alt="Preview">
+
+<label class="mini-label" for="driverRegLicenseFront">Driving Licence - Front</label>
+<input type="file" id="driverRegLicenseFront" accept="image/*,.pdf">
+<img class="reg-preview zoom-img" id="driverRegLicenseFrontPreview" alt="Preview">
+
+<label class="mini-label" for="driverRegLicenseBack">Driving Licence - Back</label>
+<input type="file" id="driverRegLicenseBack" accept="image/*,.pdf">
+<img class="reg-preview zoom-img" id="driverRegLicenseBackPreview" alt="Preview">
+
+<label class="mini-label" for="driverRegAadharFront">Aadhaar Card - Front</label>
+<input type="file" id="driverRegAadharFront" accept="image/*,.pdf">
+<img class="reg-preview zoom-img" id="driverRegAadharFrontPreview" alt="Preview">
+
+<label class="mini-label" for="driverRegAadharBack">Aadhaar Card - Back</label>
+<input type="file" id="driverRegAadharBack" accept="image/*,.pdf">
+<img class="reg-preview zoom-img" id="driverRegAadharBackPreview" alt="Preview">
+      <div class="modal-actions">
+        <button class="btn-ghost" id="driverCancelBtn2">Cancel</button>
+        <button class="btn-primary" id="driverRegisterSubmitBtn">Request bhejein</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Driver panel -->
+<div class="modal-overlay" id="driverPanelOverlay">
+  <div class="modal-box admin-panel">
+    <h3 id="driverPanelGreeting">Nayi bookings</h3>
+    <p class="mnote">Duty ON karke apni location aur aaj ka kiraya bharein — us jagah se milti-julti pickup wali nayi bookings yahan dikhengi. Accept karte hi booking list se hat jayegi aur admin panel mein "Accepted" dikhegi. Reject karne par bhi list se hat jayegi.</p>
+    <div class="duty-box" id="driverDutyBox">
+      <div class="duty-top">
+        <div>
+          <span class="duty-label">Duty status</span>
+          <span class="duty-status-text" id="dutyStatusText">OFF</span>
+        </div>
+        <button type="button" class="duty-toggle" id="dutyToggleBtn" aria-pressed="false">
+          <span class="duty-toggle-knob"></span>
+        </button>
+      </div>
+      <div class="duty-fields">
+        <div class="duty-field">
+          <label class="mini-label" for="dutyLocationInput">Aapki location (jagah)</label>
+          <div class="phone-row">
+            <input type="text" id="dutyLocationInput" placeholder="Jaise: Pithoragarh">
+            <button type="button" class="loc-btn" id="dutyLocationBtn" title="Meri current location bhare">📍</button>
+          </div>
+        </div>
+        <div class="duty-field">
+          <label class="mini-label" for="dutyFareInput">Aaj ka kiraya (₹)</label>
+          <input type="text" id="dutyFareInput" inputmode="numeric" placeholder="Jaise: 500">
+        </div>
+      </div>
+      <div class="modal-err" id="dutyErr"></div>
+      <div class="hint">Duty ON karne ke liye location aur aaj ka kiraya bharein. Duty ON hote hi aapki location se milti-julti pickup wali nayi bookings yahan dikhengi.</div>
+    </div>
+    <div id="driverLeadsContainer"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="driverRefreshBtn">Refresh</button>
+      <button class="btn-primary" id="driverCloseBtn">Band karein</button>
+    </div>
+  </div>
+</div>
+
+<!-- Booking confirmation -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal-box confirm-box">
+    <div class="confirm-icon">🙏</div>
+    <h3 id="confirmGreeting">नमस्ते!</h3>
+    <p class="confirm-msg">
+      आपकी बुकिंग रिक्वेस्ट सफलतापूर्वक भेज दी गई है। हमारा ड्राइवर उसे जल्द ही एक्सेप्ट करेगा और <b>कॉल</b> पर आपसे संपर्क करेगा। ड्राइवर एक्सेप्ट करते ही आप यहीं गाड़ी की फोटो और नंबर प्लेट देख सकेंगे।
+    </p>
+    <p class="confirm-footline">आपकी यात्रा सुरक्षित, आरामदायक और भरोसेमंद हो — यही My Ride का वादा है। 🚖</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="confirmCheckStatusBtn">Booking status dekhein</button>
+      <button class="btn-primary" id="confirmCloseBtn">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Customer booking status check -->
+<div class="modal-overlay" id="statusOverlay">
+  <div class="modal-box admin-panel" style="max-width:520px;">
+    <h3>Meri booking status</h3>
+    <p class="mnote">Booking karte waqt jo mobile number diya tha, wahi darj karein — aapki sabhi bookings aur unki status yahan dikhegi.</p>
+    <div class="modal-err" id="statusCheckErr"></div>
+    <label class="mini-label" for="statusCheckMobile">Mobile number</label>
+    <input type="tel" id="statusCheckMobile" maxlength="10" inputmode="numeric" placeholder="10 ank ka number">
+    <div class="modal-actions" style="margin-bottom:6px;">
+      <button class="btn-ghost" id="statusCancelBtn">Band karein</button>
+      <button class="btn-primary" id="statusCheckBtn">Dekhein</button>
+    </div>
+    <div id="statusResultsContainer"></div>
+  </div>
+</div>
+</div>
+
+<div id="imageZoom">
+  <span id="closeZoom">&times;</span>
+  <img id="zoomedImage">
+</div>
+
+<!-- Firebase (Realtime Database) — isse sabhi devices (customer, driver, admin) ka data ek hi jagah live sync hota hai -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.13.0/firebase-app-compat.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.13.0/firebase-database-compat.min.js"></script>
+<!-- Firebase Authentication — mobile number OTP verification ke liye -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/firebase/10.13.0/firebase-auth-compat.min.js"></script>
+
+<script>
+(function(){
+  // ================== FIREBASE SETUP (ZAROORI) ==================
+  // Neeche apna Firebase project config daalein.
+  // Kaise banayein: console.firebase.google.com -> Add project -> Build -> Realtime Database -> Create Database (test mode se shuru karein)
+  // Fir Project settings (gear icon) -> General -> "Your apps" -> Web app (</>) add karein -> yahan se config copy karein.
+  const firebaseConfig = {
+    apiKey: "AIzaSyApXiqBxR6oYGlQ3ibBJ-GXH0gBwVBF1tI",
+    authDomain: "my-ride-e516d.firebaseapp.com",
+    databaseURL: "https://my-ride-e516d-default-rtdb.firebaseio.com",
+    projectId: "my-ride-e516d",
+    storageBucket: "my-ride-e516d.firebasestorage.app",
+    messagingSenderId: "36763269862",
+    appId: "1:36763269862:web:2ac58ee85573a6bf07d927"
+  };
+
+  // Jab tak upar wala config nahi bhara jaata, tab tak app safe "local mode" mein chalega
+  // (sirf isi device par) — koi error nahi aayega. Config bharte hi ye khud-ba-khud
+  // Firebase se live-sync mode mein chala jayega.
+  const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf('YOUR_') !== 0 &&
+    firebaseConfig.databaseURL && firebaseConfig.databaseURL.indexOf('YOUR_PROJECT_ID') === -1;
+
+  let db = null, bookingsRef = null, driversRef = null, auth = null;
+  if(isFirebaseConfigured){
+    try{
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+      bookingsRef = db.ref('bookings');
+      driversRef = db.ref('drivers');
+      auth = firebase.auth();
+    }catch(e){
+      console.warn('Firebase config sahi se load nahi hui, local mode mein chal raha hai:', e);
+      db = null; bookingsRef = null; driversRef = null; auth = null;
+    }
+  }else{
+    console.info('Firebase config abhi placeholder hai — app abhi local mode mein chal raha hai (sirf isi device par). Live-sync ke liye firebaseConfig bharein.');
+  }
+  window.myRideAuth = auth; // OTP module isko istemal karega
+  // ================================================================
+
+  // ---- Credentials (change these here if needed) ----
+  // ---- Admin credentials moved to admin.html ----
+
+  // ---- Realtime cache (Firebase configured ho to live sync, warna local mode mein isi device par) ----
+  const BOOKINGS_KEY = "myride_bookings";
+  const DRIVERS_KEY = "myride_drivers";
+  let bookingsCache = [];
+  let driversCache = [];
+
+  function snapToArray(snap){
+    const val = snap.val() || {};
+    return Object.keys(val).map(function(id){ return Object.assign({ id: id }, val[id]); });
+  }
+
+  function persistBookingsLocal(){
+    try{ localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookingsCache)); }catch(e){}
+    refreshAllViews();
+  }
+  function persistDriversLocal(){
+    try{ localStorage.setItem(DRIVERS_KEY, JSON.stringify(driversCache)); }catch(e){}
+    refreshAllViews();
+  }
+
+  if(bookingsRef && driversRef){
+    bookingsRef.on('value', function(snap){
+      bookingsCache = snapToArray(snap);
+      refreshAllViews();
+    }, function(err){ console.error('Bookings sync error', err); });
+
+    driversRef.on('value', function(snap){
+      driversCache = snapToArray(snap);
+      if(typeof currentDriver !== 'undefined' && currentDriver){
+        const fresh = driversCache.find(function(d){ return d.mobile === currentDriver.mobile; });
+        if(fresh) currentDriver = fresh;
+      }
+      refreshAllViews();
+    }, function(err){ console.error('Drivers sync error', err); });
+  }else{
+    try{ bookingsCache = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || "[]"); }catch(e){ bookingsCache = []; }
+    try{ driversCache = JSON.parse(localStorage.getItem(DRIVERS_KEY) || "[]"); }catch(e){ driversCache = []; }
+  }
+
+  // Jo bhi panel/screen is waqt khula hai, use turant refresh kar deta hai jab kahin se bhi data badle
+  function refreshAllViews(){
+    try{ if(typeof driverPanelOverlay !== 'undefined' && driverPanelOverlay.classList.contains('open')) renderDriverLeads(); }catch(e){}
+    try{ if(typeof currentDriver !== 'undefined' && currentDriver) renderDutyBox(); }catch(e){}
+    try{ if(typeof renderAvailableDrivers === 'function') renderAvailableDrivers(); }catch(e){}
+    try{ if(typeof statusOverlay !== 'undefined' && statusOverlay.classList.contains('open') && window.lastStatusMobile) renderStatusResults(window.lastStatusMobile); }catch(e){}
+  }
+
+  // ---- Storage helpers: bookings (Firebase Realtime Database — ab sabke phone/device par ek hi data live dikhega) ----
+  function loadBookings(){
+    return bookingsCache;
+  }
+  function addBooking(name, phone, pickup, drop, seats, rideType, preferredDriverMobile){
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+    const data = {
+      name: name, phone: phone, pickup: pickup, drop: drop, seats: seats || '', rideType: rideType || 'sawari',
+      time: new Date().toLocaleString('en-IN'),
+      status: 'pending',
+      preferredDriverMobile: preferredDriverMobile || '',
+      driverName: '', driverMobile: '', driverPhoto: '', vehiclePhoto: '', vehicleNumber: '', driverFare: ''
+    };
+    if(bookingsRef){
+      bookingsRef.child(id).set(data).catch(function(e){ console.error('Booking save fail', e); });
+    }else{
+      bookingsCache.push(Object.assign({ id: id }, data));
+      persistBookingsLocal();
+    }
+  }
+  function updateBookingStatus(id, status, driver){
+    const patch = { status: status };
+    if(status === 'accepted'){ patch.rideStage = 'pickup_pending'; }
+    if(driver){
+      patch.driverName = driver.name;
+      patch.driverMobile = driver.mobile;
+      patch.driverPhoto = driver.driverPhoto || "";
+      patch.vehiclePhoto = driver.photo || "";
+      patch.vehicleFront = driver.vehicleFront || "";
+      patch.vehicleBack = driver.vehicleBack || "";
+      patch.vehicleNumber = driver.vehicleNumber || "";
+      patch.driverFare = driver.todayFare || "";
+    }
+    if(bookingsRef){
+      bookingsRef.child(id).update(patch).catch(function(e){ console.error('Booking update fail', e); });
+    }else{
+      const b = bookingsCache.find(function(x){ return x.id === id; });
+      if(b){ Object.assign(b, patch); persistBookingsLocal(); }
+    }
+  }
+
+  function updateRideStage(id, stage){
+    const b = bookingsCache.find(function(x){ return x.id === id; });
+    if(b && b.status === 'accepted'){
+      if(bookingsRef){
+        bookingsRef.child(id).update({ rideStage: stage }).catch(function(e){ console.error('Stage update fail', e); });
+      }else{
+        b.rideStage = stage;
+        persistBookingsLocal();
+      }
+    }
+  }
+  // ---- Storage helpers: drivers (Firebase Realtime Database se, ya local mode mein isi device par) ----
+  function loadDrivers(){
+    return driversCache;
+  }
+ function addDriverRequest(
+    name,
+    mobile,
+    seats,
+    vehicleNumber,
+    driverPhotoDataUrl,
+    vehiclePhotoDataUrl,
+    vehicleFrontDataUrl,
+    vehicleBackDataUrl,
+    rcFrontDataUrl,
+    rcBackDataUrl,
+    licenceFrontDataUrl,
+    licenceBackDataUrl,
+    aadharFrontDataUrl,
+    aadharBackDataUrl
+){
+    const id = Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    const data = {
+        name: name,
+        mobile: mobile,
+        seats: seats,
+        vehicleNumber: vehicleNumber || "",
+        driverPhoto: driverPhotoDataUrl || "",
+        photo: vehiclePhotoDataUrl || "",
+        vehicleFront: vehicleFrontDataUrl || "",
+        vehicleBack: vehicleBackDataUrl || "",
+        rcPhotoFront: rcFrontDataUrl || "",
+        rcPhotoBack: rcBackDataUrl || "",
+        licencePhotoFront: licenceFrontDataUrl || "",
+        licencePhotoBack: licenceBackDataUrl || "",
+        aadharPhotoFront: aadharFrontDataUrl || "",
+        aadharPhotoBack: aadharBackDataUrl || "",
+        time: new Date().toLocaleString("en-IN"),
+        status: "pending"
+    };
+    if(driversRef){
+        driversRef.child(id).set(data).catch(function(e){ console.error('Driver save fail', e); });
+    }else{
+        driversCache.push(Object.assign({ id: id }, data));
+        persistDriversLocal();
+    }
+
+}
+  function updateDriverStatus(id, status){
+    if(driversRef){
+      driversRef.child(id).update({ status: status }).catch(function(e){ console.error('Driver status fail', e); });
+    }else{
+      const d = driversCache.find(function(x){ return x.id === id; });
+      if(d){ d.status = status; persistDriversLocal(); }
+    }
+  }
+  function findDriverByMobile(mobile){
+    return driversCache.find(function(d){ return d.mobile === mobile; }) || null;
+  }
+
+  // ---- Driver duty (on/off), location aur aaj ka kiraya ----
+  function updateDriverDuty(mobile, patch){
+    const d = driversCache.find(function(x){ return x.mobile === mobile; });
+    if(!d) return null;
+    const merged = Object.assign({}, d, patch);
+    if(driversRef){
+      driversRef.child(d.id).update(patch).catch(function(e){ console.error('Duty update fail', e); });
+    }else{
+      Object.assign(d, patch);
+      persistDriversLocal();
+    }
+    return merged;
+  }
+
+  // ---- Live GPS location: DRIVER (jab duty ON ho, tab uski live location Firebase mein bhejte rehna) ----
+  let driverWatchId = null;
+  let lastDriverLocSend = 0;
+  function startDriverLiveLocation(){
+    if(!navigator.geolocation || typeof currentDriver === 'undefined' || !currentDriver) return;
+    stopDriverLiveLocation();
+    driverWatchId = navigator.geolocation.watchPosition(function(pos){
+      const now = Date.now();
+      if(now - lastDriverLocSend < 8000) return; // har ~8 second mein ek baar bhejna, taaki data kam use ho
+      lastDriverLocSend = now;
+      if(!currentDriver) return;
+      const loc = { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: now };
+      if(driversRef){
+        driversRef.child(currentDriver.id).update({ liveLocation: loc }).catch(function(e){});
+      }else{
+        const d = driversCache.find(function(x){ return x.id === currentDriver.id; });
+        if(d){ d.liveLocation = loc; persistDriversLocal(); }
+      }
+    }, function(err){ /* location permission na mile to chup-chaap ignore */ }, { enableHighAccuracy:true, maximumAge:5000, timeout:15000 });
+  }
+  function stopDriverLiveLocation(){
+    if(driverWatchId !== null){ navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; }
+  }
+
+  // ---- Live GPS location: CUSTOMER (jab booking accept ho chuki ho aur ride chal rahi ho) ----
+  const customerWatchIds = {};
+  function startCustomerLiveLocation(bookingId){
+    if(!navigator.geolocation || customerWatchIds[bookingId]) return;
+    let lastSend = 0;
+    const wid = navigator.geolocation.watchPosition(function(pos){
+      const now = Date.now();
+      if(now - lastSend < 8000) return;
+      lastSend = now;
+      const loc = { lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: now };
+      if(bookingsRef){
+        bookingsRef.child(bookingId).update({ customerLocation: loc }).catch(function(e){});
+      }else{
+        const b = bookingsCache.find(function(x){ return x.id === bookingId; });
+        if(b){ b.customerLocation = loc; persistBookingsLocal(); }
+      }
+    }, function(err){}, { enableHighAccuracy:true, maximumAge:5000, timeout:15000 });
+    customerWatchIds[bookingId] = wid;
+  }
+  function stopAllCustomerLiveLocation(){
+    Object.keys(customerWatchIds).forEach(function(id){
+      navigator.geolocation.clearWatch(customerWatchIds[id]);
+      delete customerWatchIds[id];
+    });
+  }
+  function findDriverLiveLocation(driverMobile){
+    const d = driversCache.find(function(x){ return x.mobile === driverMobile; });
+    return d && d.liveLocation ? d.liveLocation : null;
+  }
+
+  // ---- Live location ko naksha (map) link mein dikhana ----
+  function liveLocationLink(loc, label){
+    if(!loc || typeof loc.lat !== 'number') return '<span style="color:#a2ada5; font-size:0.78rem;">Live location abhi nahi mili</span>';
+    const secs = Math.max(0, Math.round((Date.now() - (loc.updatedAt || 0)) / 1000));
+    const ageTxt = secs < 60 ? (secs + 's pehle') : (Math.round(secs/60) + ' min pehle');
+    return '<a href="https://www.google.com/maps?q=' + loc.lat + ',' + loc.lng + '" target="_blank" rel="noopener" class="map-pin-link">📍 ' + label + ' Live (' + ageTxt + ')</a>';
+  }
+
+  // Do jagah ke naam mile-julte hain ya nahi, yeh dekhta hai (jaise "Pithoragarh" aur "Bus Stand, Pithoragarh")
+  function locationMatches(driverLoc, pickupLoc){
+    if(!driverLoc || !pickupLoc) return false;
+    const norm = s => (s || '').toLowerCase()
+      .replace(/[^a-z0-9\u0900-\u097F\s]/g, ' ')
+      .split(/\s+/)
+      .filter(w => w.length >= 3);
+    const dWords = norm(driverLoc);
+    const pWords = norm(pickupLoc);
+    if(dWords.length === 0 || pWords.length === 0) return false;
+    return dWords.some(w => pWords.includes(w));
+  }
+
+  function isValidPhone(v){ return /^[6-9]\d{9}$/.test(v); }
+
+  // ---- Reusable Mobile OTP verification helper (Firebase Authentication) ----
+  // Customer booking, driver login aur driver registration — teeno jagah isi function se OTP verify hota hai.
+  function createPhoneOtpController(opts){
+    let confirmationResult = null;
+    let verified = false;
+    let verifiedPhone = '';
+    let recaptcha = null;
+
+    function setMsg(text, ok){
+      if(!opts.statusEl) return;
+      opts.statusEl.textContent = text || '';
+      opts.statusEl.className = 'status-msg' + (text ? (ok ? ' ok' : ' err') : '');
+    }
+
+    function getRecaptcha(){
+      if(!window.myRideAuth) return null;
+      if(!recaptcha){
+        recaptcha = new firebase.auth.RecaptchaVerifier(opts.recaptchaContainerId, { size: 'invisible' }, window.myRideAuth);
+      }
+      return recaptcha;
+    }
+
+    function reset(){
+      verified = false;
+      confirmationResult = null;
+      verifiedPhone = '';
+      opts.otpRow.style.display = 'none';
+      setMsg('', true);
+      stopResendTimer();
+    }
+
+    let resendTimerId = null;
+
+    function startResendTimer(){
+      let secs = 60;
+      opts.sendBtn.disabled = true;
+      opts.sendBtn.textContent = '🔁 Dobara bhejein (' + secs + 's)';
+      if(resendTimerId) clearInterval(resendTimerId);
+      resendTimerId = setInterval(function(){
+        secs -= 1;
+        if(secs <= 0){
+          clearInterval(resendTimerId);
+          resendTimerId = null;
+          opts.sendBtn.disabled = false;
+          opts.sendBtn.textContent = '📩 OTP bhejein';
+        } else {
+          opts.sendBtn.textContent = '🔁 Dobara bhejein (' + secs + 's)';
+        }
+      }, 1000);
+    }
+
+    function stopResendTimer(){
+      if(resendTimerId){ clearInterval(resendTimerId); resendTimerId = null; }
+      opts.sendBtn.disabled = false;
+      opts.sendBtn.textContent = '📩 OTP bhejein';
+    }
+
+    opts.sendBtn.addEventListener('click', function(){
+      const phone = opts.phoneInput.value.trim();
+      if(!isValidPhone(phone)){
+        setMsg('Pehle sahi 10 ank ka mobile number darj karein.', false);
+        return;
+      }
+      if(!window.myRideAuth){
+        // Local mode mein Firebase Auth configured nahi hai — OTP step skip karke aage badhne dete hain
+        verified = true;
+        verifiedPhone = phone;
+        setMsg('OTP seva abhi available nahi hai (local mode) — aage badh sakte hain.', true);
+        opts.otpRow.style.display = 'none';
+        if(opts.onVerified) opts.onVerified();
+        return;
+      }
+      // Sabse aam wajah: page file:// se khula hona. Isko turant pakad kar batate hain, Firebase ko call kiye bina.
+      if(location.protocol === 'file:'){
+        setMsg('❌ Ye page seedha file kholkar (file://) chal raha hai — is wajah se OTP kabhi nahi aayega. Is site ko kisi https website (Firebase Hosting / Netlify / apna domain) par upload karke wahan se kholein.', false);
+        return;
+      }
+      opts.sendBtn.disabled = true;
+      confirmationResult = null;
+      // OTP box turant dikha dete hain — Firebase ka jawab aane ka wait nahi karte, taaki button hamesha available rahe
+      opts.otpRow.style.display = 'block';
+      opts.otpInput.value = '';
+      setMsg('OTP bheja ja raha hai...', true);
+
+      let sendPromise;
+      try{
+        const appVerifier = getRecaptcha();
+        sendPromise = window.myRideAuth.signInWithPhoneNumber('+91' + phone, appVerifier);
+      }catch(syncErr){
+        // Agar reCAPTCHA/Firebase call turant (synchronously) fail ho jaaye, to bhi button hamesha wapas ON ho jaana chahiye
+        console.error('OTP send synchronous fail', syncErr);
+        setMsg('❌ OTP bhejne mein dikkat: ' + (syncErr && syncErr.message ? syncErr.message : 'reCAPTCHA/Firebase setup mein error aayi.'), false);
+        opts.sendBtn.disabled = false;
+        opts.sendBtn.textContent = '📩 OTP bhejein';
+        if(recaptcha){
+          try{ recaptcha.clear(); }catch(e){}
+          recaptcha = null;
+        }
+        return;
+      }
+
+      const timeoutPromise = new Promise(function(_, reject){
+        setTimeout(function(){ reject({ code: 'timeout', message: 'OTP bhejne mein 20 second se zyada lag gaye.' }); }, 20000);
+      });
+      Promise.race([sendPromise, timeoutPromise]).then(function(result){
+        confirmationResult = result;
+        setMsg('✓ OTP bhej diya gaya hai — neeche darj karein.', true);
+        startResendTimer();
+      }).catch(function(err){
+        console.error('OTP send fail', err);
+        const domainNote = ' (Is website ka current domain: "' + location.hostname + '" — yahi Firebase Console → Authentication → Settings → Authorized domains mein add hona chahiye.)';
+        let reason = (err && (err.code || err.message)) ? (err.code || err.message) : 'Unknown error';
+        if(err && err.code === 'auth/invalid-app-credential'){
+          reason = 'reCAPTCHA/domain verify nahi ho paaya.' + domainNote;
+        } else if(err && err.code === 'auth/too-many-requests'){
+          reason = 'Bahut zyada koshishein ho gayi hain, thodi der baad try karein.';
+        } else if(err && err.code === 'auth/invalid-phone-number'){
+          reason = 'Mobile number sahi format mein nahi hai.';
+        } else if(err && err.code === 'auth/billing-not-enabled'){
+          reason = 'Firebase project mein Phone Authentication (Blaze plan/billing) enable nahi hai.';
+        } else if(err && err.code === 'auth/operation-not-allowed'){
+          reason = 'Firebase Console → Authentication → Sign-in method mein "Phone" provider enable nahi hai — pehle usko Enable karein.';
+        } else if(err && err.code === 'timeout'){
+          reason = 'Firebase se jawab nahi mila.' + domainNote + ' Ye check bhi karein ki Authentication → Sign-in method mein "Phone" enable hai.';
+        } else {
+          reason += domainNote;
+        }
+        setMsg('❌ OTP bhejne mein dikkat: ' + reason, false);
+        opts.sendBtn.disabled = false;
+        opts.sendBtn.textContent = '📩 OTP bhejein';
+        if(recaptcha){
+          try{ recaptcha.clear(); }catch(e){}
+          recaptcha = null;
+        }
+      });
+    });
+
+    opts.verifyBtn.addEventListener('click', function(){
+      const code = opts.otpInput.value.trim();
+      if(!confirmationResult){
+        setMsg('Pehle "OTP bhejein" button dabayein aur OTP aane ka wait karein.', false);
+        return;
+      }
+      if(!/^\d{6}$/.test(code)){
+        setMsg('6 ank ka sahi OTP darj karein.', false);
+        return;
+      }
+      opts.verifyBtn.disabled = true;
+      confirmationResult.confirm(code).then(function(){
+        verified = true;
+        verifiedPhone = opts.phoneInput.value.trim();
+        setMsg('✓ Mobile number verify ho gaya.', true);
+        opts.otpRow.style.display = 'none';
+        if(opts.onVerified) opts.onVerified();
+      }).catch(function(err){
+        console.error('OTP verify fail', err);
+        const reason = (err && err.code === 'auth/code-expired') ? 'OTP expire ho gaya, naya OTP mangwayein.' : 'Galat OTP. Dobara koshish karein.';
+        setMsg(reason, false);
+      }).finally(function(){
+        opts.verifyBtn.disabled = false;
+      });
+    });
+
+    // Number badalte hi purani verification invalid ho jaati hai — dobara OTP zaroori
+    opts.phoneInput.addEventListener('input', function(){
+      if(verified && opts.phoneInput.value.trim() !== verifiedPhone){
+        reset();
+        if(opts.onReset) opts.onReset();
+      }
+    });
+
+    return {
+      isVerified: function(){ return verified && opts.phoneInput.value.trim() === verifiedPhone; },
+      reset: reset
+    };
+  }
+
+  // ---- Booking form ----
+  const nameInput = document.getElementById('custName');
+  const phoneInput = document.getElementById('custPhone');
+  const pickupInput = document.getElementById('pickupLocation');
+  const dropInput = document.getElementById('dropLocation');
+  const seatsInput = document.getElementById('custSeats');
+  const statusMsg = document.getElementById('statusMsg');
+  const locStatusMsg = document.getElementById('locStatusMsg');
+  const lockedNote = document.getElementById('lockedNote');
+  const proceedBtn = document.getElementById('proceedBtn');
+  const useLocationBtn = document.getElementById('useLocationBtn');
+  const rideTypeGroup = document.getElementById('rideTypeGroup');
+  const bookingDetailsWrap = document.getElementById('bookingDetailsWrap');
+  let selectedRideType = '';
+
+  // ---- Customer mobile OTP verification ----
+  const customerOtp = createPhoneOtpController({
+    phoneInput: phoneInput,
+    sendBtn: document.getElementById('sendOtpBtn'),
+    otpRow: document.getElementById('otpRow'),
+    otpInput: document.getElementById('otpInput'),
+    verifyBtn: document.getElementById('verifyOtpBtn'),
+    statusEl: document.getElementById('otpStatusMsg'),
+    recaptchaContainerId: 'recaptcha-container',
+    onVerified: function(){
+      bookingDetailsWrap.style.display = 'block';
+      refreshState();
+    },
+    onReset: function(){
+      bookingDetailsWrap.style.display = 'none';
+      refreshState();
+    }
+  });
+
+  rideTypeGroup.addEventListener('click', function(e){
+    const btn = e.target.closest('.ride-type-btn');
+    if(!btn) return;
+    selectedRideType = btn.dataset.ridetype;
+    rideTypeGroup.querySelectorAll('.ride-type-btn').forEach(b => b.classList.toggle('active', b === btn));
+    refreshState();
+  });
+
+  function currentValidity(){
+    const phoneOk = isValidPhone(phoneInput.value.trim());
+    const nameOk = nameInput.value.trim().length > 1;
+    const pickupOk = pickupInput.value.trim().length > 1;
+    const dropOk = dropInput.value.trim().length > 1;
+    const seatsOk = seatsInput.value.trim().length > 0;
+    const rideTypeOk = !!selectedRideType;
+    const otpOk = customerOtp.isVerified();
+    return { phoneOk, nameOk, pickupOk, dropOk, seatsOk, rideTypeOk, otpOk, ready: phoneOk && nameOk && pickupOk && dropOk && seatsOk && rideTypeOk && otpOk };
+  }
+
+  function refreshState(){
+    const { phoneOk, otpOk, ready } = currentValidity();
+    bookingDetailsWrap.style.display = otpOk ? 'block' : 'none';
+    if(phoneInput.value.trim().length > 0 && !phoneOk){
+      statusMsg.textContent = "Sahi 10 ank ka Indian mobile number darj karein.";
+      statusMsg.className = "status-msg err";
+    } else if(phoneOk && !otpOk){
+      statusMsg.textContent = "Aage badhne ke liye mobile number 📩 button se OTP se verify karein.";
+      statusMsg.className = "status-msg err";
+    } else if(ready){
+      statusMsg.textContent = "✓ Details theek hain — ab booking bhej sakte hain.";
+      statusMsg.className = "status-msg ok";
+    } else {
+      statusMsg.textContent = "";
+      statusMsg.className = "status-msg";
+    }
+    proceedBtn.classList.toggle('active', ready);
+    lockedNote.style.display = ready ? 'none' : 'block';
+  }
+
+  const confirmOverlay = document.getElementById('confirmOverlay');
+  const confirmGreeting = document.getElementById('confirmGreeting');
+  const confirmCloseBtn = document.getElementById('confirmCloseBtn');
+  const confirmCheckStatusBtn = document.getElementById('confirmCheckStatusBtn');
+  let lastBookedPhone = '';
+
+  function showConfirmation(name){
+    confirmGreeting.textContent = "नमस्ते " + (name || "") + " जी! 🙏";
+    confirmOverlay.classList.add('open');
+  }
+  confirmCloseBtn.addEventListener('click', () => confirmOverlay.classList.remove('open'));
+  confirmOverlay.addEventListener('click', e => { if(e.target === confirmOverlay) confirmOverlay.classList.remove('open'); });
+  confirmCheckStatusBtn.addEventListener('click', function(){
+    confirmOverlay.classList.remove('open');
+    openStatusOverlay(lastBookedPhone);
+  });
+
+  nameInput.addEventListener('input', refreshState);
+  phoneInput.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,10);
+    refreshState();
+  });
+  pickupInput.addEventListener('input', function(){ refreshState(); renderAvailableDrivers(); });
+  dropInput.addEventListener('input', refreshState);
+  seatsInput.addEventListener('change', refreshState);
+
+  // ---- Available drivers list (customer side): on-duty drivers, filtered by pickup location ----
+  const availableDriversWrap = document.getElementById('availableDriversWrap');
+  const availableDriversBox = document.getElementById('availableDriversBox');
+  let selectedDriverMobile = '';
+
+  function driverCardThumb(driver){
+    return driver.photo || driver.vehicleFront || driver.driverPhoto || '';
+  }
+
+  function renderAvailableDrivers(){
+    const onDutyDrivers = loadDrivers().filter(d => d.status === 'approved' && d.onDuty);
+    const pickupVal = pickupInput.value.trim();
+    let list = onDutyDrivers;
+    if(pickupVal.length > 1){
+      list = onDutyDrivers.filter(d => locationMatches(d.location, pickupVal));
+    }
+    if(onDutyDrivers.length === 0){
+      availableDriversWrap.style.display = 'none';
+      return;
+    }
+    availableDriversWrap.style.display = 'block';
+    if(list.length === 0){
+      availableDriversBox.innerHTML = '<div class="no-drivers-note">Is jagah ke aas-paas abhi koi driver duty par nahi hai. Booking bhejein, jaisi hi koi driver available hoga wo accept kar lega.</div>';
+      return;
+    }
+    availableDriversBox.innerHTML = list.map(d => {
+      const thumb = driverCardThumb(d);
+      const isSelected = selectedDriverMobile === d.mobile;
+      return `
+        <div class="driver-pick-card${isSelected ? ' selected' : ''}" data-driver-mobile="${d.mobile}">
+          ${thumb ? `<img class="dpc-photo" src="${thumb}" alt="${d.name}">` : '<div class="dpc-photo no-thumb" style="width:100%; height:96px;">Photo nahi</div>'}
+          <div class="dpc-name">${d.name}</div>
+          <div class="dpc-meta">📍 ${d.location || '-'}</div>
+          <div class="dpc-meta">🚗 ${d.vehicleNumber || '-'} · ${d.seats || '-'} seats</div>
+          ${d.todayFare ? `<span class="fare-badge">₹ ${d.todayFare}</span>` : ''}
+          <div class="dpc-pick-tag"></div>
+        </div>`;
+    }).join('');
+  }
+
+  availableDriversBox.addEventListener('click', function(e){
+    const card = e.target.closest('.driver-pick-card');
+    if(!card) return;
+    const mobile = card.dataset.driverMobile;
+    selectedDriverMobile = (selectedDriverMobile === mobile) ? '' : mobile;
+    renderAvailableDrivers();
+  });
+
+  proceedBtn.addEventListener('click', function(){
+    if(!this.classList.contains('active')) return;
+    const name = nameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    const pickup = pickupInput.value.trim();
+    const drop = dropInput.value.trim();
+    const seats = seatsInput.value.trim();
+    addBooking(name, phone, pickup, drop, seats, selectedRideType, selectedDriverMobile);
+    lastBookedPhone = phone;
+    showConfirmation(name);
+    nameInput.value = ""; phoneInput.value = ""; pickupInput.value = ""; dropInput.value = ""; seatsInput.value = "";
+    selectedRideType = "";
+    selectedDriverMobile = "";
+    customerOtp.reset();
+    bookingDetailsWrap.style.display = "none";
+    rideTypeGroup.querySelectorAll('.ride-type-btn').forEach(b => b.classList.remove('active'));
+    locStatusMsg.textContent = ""; locStatusMsg.className = "status-msg";
+    refreshState();
+    renderAvailableDrivers();
+  });
+
+  refreshState();
+  renderAvailableDrivers();
+
+  // ---- Reusable: current location -> address (customer pickup aur driver duty location dono ke liye) ----
+  function fetchCurrentLocationAddress(callbacks){
+    const { onStart, onSuccess, onError, onDone } = callbacks;
+    if(!navigator.geolocation){
+      if(onError) onError("Is browser mein location feature available nahi hai.");
+      return;
+    }
+    if(onStart) onStart();
+    navigator.geolocation.getCurrentPosition(async function(pos){
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      try{
+        const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=16&addressdetails=1`, {
+          headers: { 'Accept': 'application/json' }
+        });
+        const data = await resp.json();
+        const address = data && data.display_name ? data.display_name : `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+        if(onSuccess) onSuccess(address);
+      }catch(e){
+        if(onSuccess) onSuccess(`${lat.toFixed(5)}, ${lon.toFixed(5)}`);
+      }finally{
+        if(onDone) onDone();
+      }
+    }, function(err){
+      if(onError) onError("Location access nahi mila. Manually likh dein.");
+      if(onDone) onDone();
+    }, { enableHighAccuracy:true, timeout:12000 });
+  }
+
+  // ---- Use my location button (auto-fill pickup) ----
+  useLocationBtn.addEventListener('click', function(){
+    fetchCurrentLocationAddress({
+      onStart: function(){
+        useLocationBtn.disabled = true;
+        locStatusMsg.textContent = "Location dhoondh rahe hain...";
+        locStatusMsg.className = "status-msg";
+      },
+      onSuccess: function(address){
+        pickupInput.value = address;
+        locStatusMsg.textContent = "✓ Location bhar di gayi hai.";
+        locStatusMsg.className = "status-msg ok";
+        refreshState();
+        renderAvailableDrivers();
+      },
+      onError: function(msg){
+        locStatusMsg.textContent = msg;
+        locStatusMsg.className = "status-msg err";
+      },
+      onDone: function(){
+        useLocationBtn.disabled = false;
+      }
+    });
+  });
+
+  // ---- Admin login: moved to admin.html (separate file), only redirect link remains ----
+  function statusBadge(status){
+    if(status === 'accepted') return '<span class="badge badge-accepted">Accepted</span>';
+    if(status === 'rejected') return '<span class="badge badge-rejected">Rejected</span>';
+    return '<span class="badge badge-pending">Pending</span>';
+  }
+
+  function rideTypeLabel(rideType){
+    return rideType === 'full' ? 'Poori Gadi' : 'Sawari';
+  }
+
+  // ---- Google Maps helpers (no API key needed, opens Google Maps app/site) ----
+  function gmapsSearchUrl(place){
+    if(!place) return '#';
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place);
+  }
+  function gmapsDirectionsUrl(origin, destination){
+    if(!origin || !destination) return '#';
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) +
+      '&destination=' + encodeURIComponent(destination) + '&travelmode=driving';
+  }
+  function mapPinLink(place, label){
+    if(!place) return '';
+    return `<a href="${gmapsSearchUrl(place)}" target="_blank" rel="noopener" class="map-pin-link" title="Maps par dekhein">📍 ${label || 'Naksha'}</a>`;
+  }
+  function navigateLink(origin, destination){
+    if(!origin || !destination) return '';
+    return `<a href="${gmapsDirectionsUrl(origin, destination)}" target="_blank" rel="noopener" class="map-nav-link">🗺️ Navigate (Route)</a>`;
+  }
+
+  function rideStageBadge(b){
+    if(b.status !== 'accepted') return '-';
+    const stage = b.rideStage || 'pickup_pending';
+    if(stage === 'pickup_pending') return '<span class="badge badge-pending">Pickup Pending</span>';
+    if(stage === 'pickup_confirmed') return '<span class="badge badge-progress">Pickup Confirmed · Drop Pending</span>';
+    if(stage === 'drop_confirmed') return '<span class="badge badge-approved">Drop Confirmed · Complete</span>';
+    return '-';
+  }
+
+
+  // ---- Driver login / register modal ----
+  const driverOpenLink = document.getElementById('driverOpenLink');
+  const driverLoginOverlay = document.getElementById('driverLoginOverlay');
+  const driverPanelOverlay = document.getElementById('driverPanelOverlay');
+  const driverAuthTabs = document.getElementById('driverAuthTabs');
+  const driverLoginTab = document.getElementById('driverLoginTab');
+  const driverRegisterTab = document.getElementById('driverRegisterTab');
+
+  const driverLoginMobile = document.getElementById('driverLoginMobile');
+  const driverLoginErr = document.getElementById('driverLoginErr');
+  const driverLoginSubmitBtn = document.getElementById('driverLoginSubmitBtn');
+  const driverCancelBtn = document.getElementById('driverCancelBtn');
+
+  // ---- Driver login mobile OTP verification ----
+  const driverLoginOtp = createPhoneOtpController({
+    phoneInput: driverLoginMobile,
+    sendBtn: document.getElementById('driverLoginSendOtpBtn'),
+    otpRow: document.getElementById('driverLoginOtpRow'),
+    otpInput: document.getElementById('driverLoginOtpInput'),
+    verifyBtn: document.getElementById('driverLoginVerifyOtpBtn'),
+    statusEl: document.getElementById('driverLoginOtpMsg'),
+    recaptchaContainerId: 'recaptcha-container-driver-login',
+    onVerified: function(){ driverLoginErr.textContent = ''; },
+    onReset: function(){}
+  });
+
+  const driverRegName = document.getElementById('driverRegName');
+  const driverRegMobile = document.getElementById('driverRegMobile');
+  const driverRegSeats = document.getElementById('driverRegSeats');
+  const driverRegVehicleNumber = document.getElementById('driverRegVehicleNumber');
+  const driverRegDriverPhoto = document.getElementById('driverRegDriverPhoto');
+  const driverRegPhoto = document.getElementById('driverRegPhoto');
+const driverRegRCFront = document.getElementById('driverRegRCFront');
+const driverRegRCBack = document.getElementById('driverRegRCBack');
+const driverRegLicenseFront = document.getElementById('driverRegLicenseFront');
+const driverRegLicenseBack = document.getElementById('driverRegLicenseBack');
+const driverRegAadharFront = document.getElementById('driverRegAadharFront');
+const driverRegAadharBack = document.getElementById('driverRegAadharBack');
+  const driverRegisterErr = document.getElementById('driverRegisterErr');
+  const driverRegisterOk = document.getElementById('driverRegisterOk');
+  const driverRegisterSubmitBtn = document.getElementById('driverRegisterSubmitBtn');
+  const driverCancelBtn2 = document.getElementById('driverCancelBtn2');
+
+  // ---- Driver registration mobile OTP verification ----
+  const driverRegOtp = createPhoneOtpController({
+    phoneInput: driverRegMobile,
+    sendBtn: document.getElementById('driverRegSendOtpBtn'),
+    otpRow: document.getElementById('driverRegOtpRow'),
+    otpInput: document.getElementById('driverRegOtpInput'),
+    verifyBtn: document.getElementById('driverRegVerifyOtpBtn'),
+    statusEl: document.getElementById('driverRegOtpMsg'),
+    recaptchaContainerId: 'recaptcha-container-driver-reg',
+    onVerified: function(){ driverRegisterErr.textContent = ''; },
+    onReset: function(){}
+  });
+
+  // ---- Live photo preview + zoom for registration uploads ----
+  const regPhotoFields = [
+    ['driverRegDriverPhoto', 'driverRegDriverPhotoPreview'],
+    ['driverRegPhoto', 'driverRegPhotoPreview'],
+    ['driverRegVehicleFront', 'driverRegVehicleFrontPreview'],
+    ['driverRegVehicleBack', 'driverRegVehicleBackPreview'],
+    ['driverRegRCFront', 'driverRegRCFrontPreview'],
+    ['driverRegRCBack', 'driverRegRCBackPreview'],
+    ['driverRegLicenseFront', 'driverRegLicenseFrontPreview'],
+    ['driverRegLicenseBack', 'driverRegLicenseBackPreview'],
+    ['driverRegAadharFront', 'driverRegAadharFrontPreview'],
+    ['driverRegAadharBack', 'driverRegAadharBackPreview']
+  ];
+
+  function resetRegPreviews(){
+    regPhotoFields.forEach(([inputId, previewId])=>{
+      const previewEl = document.getElementById(previewId);
+      previewEl.src = "";
+      previewEl.style.display = "none";
+    });
+  }
+
+  regPhotoFields.forEach(([inputId, previewId])=>{
+    const inputEl = document.getElementById(inputId);
+    const previewEl = document.getElementById(previewId);
+    inputEl.addEventListener('change', function(){
+      const file = inputEl.files[0];
+      if(!file){
+        previewEl.src = "";
+        previewEl.style.display = "none";
+        return;
+      }
+      if(!file.type.startsWith('image/')){
+        // PDF ya doosri file type ke liye thumbnail nahi dikhega
+        previewEl.src = "";
+        previewEl.style.display = "none";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(){
+        previewEl.src = reader.result;
+        previewEl.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  function resetDriverAuthModal(){
+    driverLoginMobile.value = "";
+    driverLoginErr.textContent = "";
+    driverRegName.value = "";
+    driverRegMobile.value = "";
+    driverRegSeats.value = "";
+    driverRegVehicleNumber.value = "";
+    driverRegDriverPhoto.value = "";
+    driverRegPhoto.value = "";
+    driverRegisterErr.textContent = "";
+    driverRegisterOk.textContent = "";
+    resetRegPreviews();
+    driverLoginOtp.reset();
+    driverRegOtp.reset();
+    driverAuthTabs.querySelectorAll('.panel-tab').forEach(b => b.classList.toggle('active', b.dataset.dtab === 'login'));
+    driverLoginTab.style.display = 'block';
+    driverRegisterTab.style.display = 'none';
+  }
+
+  driverOpenLink.addEventListener('click', function(e){
+    e.preventDefault();
+    resetDriverAuthModal();
+    driverLoginOverlay.classList.add('open');
+    driverLoginMobile.focus();
+  });
+  driverCancelBtn.addEventListener('click', () => driverLoginOverlay.classList.remove('open'));
+  driverCancelBtn2.addEventListener('click', () => driverLoginOverlay.classList.remove('open'));
+
+  driverAuthTabs.addEventListener('click', function(e){
+    const btn = e.target.closest('.panel-tab');
+    if(!btn) return;
+    driverAuthTabs.querySelectorAll('.panel-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const tab = btn.dataset.dtab;
+    driverLoginTab.style.display = tab === 'login' ? 'block' : 'none';
+    driverRegisterTab.style.display = tab === 'register' ? 'block' : 'none';
+  });
+
+  let currentDriver = null;
+
+  function tryDriverLogin(){
+    const mobile = driverLoginMobile.value.trim();
+    if(!isValidPhone(mobile)){
+      driverLoginErr.textContent = "Sahi 10 ank ka mobile number darj karein.";
+      return;
+    }
+    if(!driverLoginOtp.isVerified()){
+      driverLoginErr.textContent = "Login se pehle apna mobile number 📩 button se OTP se verify karein.";
+      return;
+    }
+    const driver = findDriverByMobile(mobile);
+    if(!driver){
+      driverLoginErr.textContent = "Yeh number registered nahi hai. 'Naya driver' tab se pehle registration bhejein.";
+      return;
+    }
+    if(driver.status === 'pending'){
+      driverLoginErr.textContent = "Aapki request abhi admin ke paas pending hai. Approval ka wait karein.";
+      return;
+    }
+    if(driver.status === 'rejected'){
+      driverLoginErr.textContent = "Aapki request reject ho gayi hai. Kripya admin se sampark karein.";
+      return;
+    }
+    // approved
+    currentDriver = driver;
+    if(currentDriver.onDuty){ startDriverLiveLocation(); }
+    driverLoginOverlay.classList.remove('open');
+    document.getElementById('driverPanelGreeting').textContent = "नमस्ते " + driver.name + " जी — नई bookings";
+    renderDutyBox();
+    renderDriverLeads();
+    driverPanelOverlay.classList.add('open');
+  }
+
+  // ---- Driver duty on/off, location aur aaj ka kiraya ----
+  const dutyStatusText = document.getElementById('dutyStatusText');
+  const dutyToggleBtn = document.getElementById('dutyToggleBtn');
+  const dutyLocationInput = document.getElementById('dutyLocationInput');
+  const dutyLocationBtn = document.getElementById('dutyLocationBtn');
+  const dutyFareInput = document.getElementById('dutyFareInput');
+  const dutyErr = document.getElementById('dutyErr');
+
+  function renderDutyBox(){
+    if(!currentDriver) return;
+    dutyLocationInput.value = currentDriver.location || '';
+    dutyFareInput.value = currentDriver.todayFare || '';
+    const on = !!currentDriver.onDuty;
+    dutyToggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    dutyStatusText.textContent = on ? 'ON' : 'OFF';
+    dutyStatusText.classList.toggle('on', on);
+    dutyErr.textContent = '';
+  }
+
+  dutyToggleBtn.addEventListener('click', function(){
+    if(!currentDriver) return;
+    const goingOn = currentDriver.onDuty ? false : true;
+    if(goingOn){
+      const location = dutyLocationInput.value.trim();
+      const fare = dutyFareInput.value.trim();
+      if(!location){
+        dutyErr.textContent = "Duty ON karne ke liye pehle apni location bharein.";
+        return;
+      }
+      if(!fare){
+        dutyErr.textContent = "Duty ON karne ke liye aaj ka kiraya bharein.";
+        return;
+      }
+      currentDriver = updateDriverDuty(currentDriver.mobile, { onDuty: true, location, todayFare: fare });
+      startDriverLiveLocation();
+    } else {
+      currentDriver = updateDriverDuty(currentDriver.mobile, { onDuty: false });
+      stopDriverLiveLocation();
+    }
+    renderDutyBox();
+    renderDriverLeads();
+  });
+
+  dutyLocationBtn.addEventListener('click', function(){
+    fetchCurrentLocationAddress({
+      onStart: function(){
+        dutyLocationBtn.disabled = true;
+        dutyErr.textContent = "Location dhoondh rahe hain...";
+      },
+      onSuccess: function(address){
+        dutyLocationInput.value = address;
+        dutyErr.textContent = "";
+        if(currentDriver && currentDriver.onDuty){
+          currentDriver = updateDriverDuty(currentDriver.mobile, { location: address });
+          renderDriverLeads();
+        }
+      },
+      onError: function(msg){ dutyErr.textContent = msg; },
+      onDone: function(){ dutyLocationBtn.disabled = false; }
+    });
+  });
+
+  // Duty par rehte hue location/fare manually badlein to turant save ho jaye
+  dutyLocationInput.addEventListener('change', function(){
+    if(currentDriver && currentDriver.onDuty){
+      currentDriver = updateDriverDuty(currentDriver.mobile, { location: dutyLocationInput.value.trim() });
+      renderDriverLeads();
+    }
+  });
+  dutyFareInput.addEventListener('input', function(){
+    this.value = this.value.replace(/[^\d]/g,'');
+  });
+  dutyFareInput.addEventListener('change', function(){
+    if(currentDriver && currentDriver.onDuty){
+      currentDriver = updateDriverDuty(currentDriver.mobile, { todayFare: dutyFareInput.value.trim() });
+    }
+  });
+  driverLoginSubmitBtn.addEventListener('click', tryDriverLogin);
+  driverLoginMobile.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,10);
+  });
+  driverLoginMobile.addEventListener('keydown', e => { if(e.key === 'Enter') tryDriverLogin(); });
+
+  driverRegMobile.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,10);
+  });
+  driverRegSeats.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,2);
+  });
+
+ driverRegisterSubmitBtn.addEventListener('click', async function(){
+
+    driverRegisterErr.textContent="";
+    driverRegisterOk.textContent="";
+
+    const name=driverRegName.value.trim();
+    const mobile=driverRegMobile.value.trim();
+    const seats=driverRegSeats.value.trim();
+    const vehicleNumber=driverRegVehicleNumber.value.trim();
+
+    const driverPhotoFile=driverRegDriverPhoto.files[0];
+    const vehiclePhotoFile=driverRegPhoto.files[0];
+
+    const vehicleFrontFile=document.getElementById("driverRegVehicleFront").files[0];
+    const vehicleBackFile=document.getElementById("driverRegVehicleBack").files[0];
+
+    const rcFrontFile=driverRegRCFront.files[0];
+    const rcBackFile=driverRegRCBack.files[0];
+    const licenceFrontFile=driverRegLicenseFront.files[0];
+    const licenceBackFile=driverRegLicenseBack.files[0];
+    const aadharFrontFile=driverRegAadharFront.files[0];
+    const aadharBackFile=driverRegAadharBack.files[0];
+
+    if(name.length<2){
+        driverRegisterErr.textContent="Sahi naam darj karein.";
+        return;
+    }
+
+    if(!isValidPhone(mobile)){
+        driverRegisterErr.textContent="Sahi mobile number darj karein.";
+        return;
+    }
+
+    if(!driverRegOtp.isVerified()){
+        driverRegisterErr.textContent="Request bhejne se pehle apna mobile number 📩 button se OTP se verify karein.";
+        return;
+    }
+
+    if(!seats){
+        driverRegisterErr.textContent="Seat capacity darj karein.";
+        return;
+    }
+
+    if(vehicleNumber.length<4){
+        driverRegisterErr.textContent="Vehicle number sahi likhein.";
+        return;
+    }
+
+    if(!driverPhotoFile){
+        driverRegisterErr.textContent="Driver photo upload karein.";
+        return;
+    }
+
+    if(!vehiclePhotoFile){
+        driverRegisterErr.textContent="Vehicle photo upload karein.";
+        return;
+    }
+
+    if(!vehicleFrontFile){
+        driverRegisterErr.textContent="Vehicle Front Photo upload karein.";
+        return;
+    }
+
+    if(!vehicleBackFile){
+        driverRegisterErr.textContent="Vehicle Back Photo upload karein.";
+        return;
+    }
+
+    if(!rcFrontFile){
+        driverRegisterErr.textContent="RC Front photo upload karein.";
+        return;
+    }
+
+    if(!rcBackFile){
+        driverRegisterErr.textContent="RC Back photo upload karein.";
+        return;
+    }
+
+    if(!licenceFrontFile){
+        driverRegisterErr.textContent="Driving Licence Front photo upload karein.";
+        return;
+    }
+
+    if(!licenceBackFile){
+        driverRegisterErr.textContent="Driving Licence Back photo upload karein.";
+        return;
+    }
+
+    if(!aadharFrontFile){
+        driverRegisterErr.textContent="Aadhaar Front photo upload karein.";
+        return;
+    }
+
+    if(!aadharBackFile){
+        driverRegisterErr.textContent="Aadhaar Back photo upload karein.";
+        return;
+    }
+
+    if(findDriverByMobile(mobile)){
+        driverRegisterErr.textContent="Ye mobile pehle se registered hai.";
+        return;
+    }
+
+    function readAsDataUrl(file){
+        return new Promise((resolve,reject)=>{
+            const reader=new FileReader();
+
+            reader.onload=()=>resolve(reader.result);
+
+            reader.onerror=reject;
+
+            reader.readAsDataURL(file);
+        });
+    }
+
+    try{
+
+        const [
+            driverPhoto,
+            vehiclePhoto,
+            vehicleFront,
+            vehicleBack,
+            rcFront,
+            rcBack,
+            licenceFront,
+            licenceBack,
+            aadharFront,
+            aadharBack
+        ]=await Promise.all([
+            readAsDataUrl(driverPhotoFile),
+            readAsDataUrl(vehiclePhotoFile),
+            readAsDataUrl(vehicleFrontFile),
+            readAsDataUrl(vehicleBackFile),
+            readAsDataUrl(rcFrontFile),
+            readAsDataUrl(rcBackFile),
+            readAsDataUrl(licenceFrontFile),
+            readAsDataUrl(licenceBackFile),
+            readAsDataUrl(aadharFrontFile),
+            readAsDataUrl(aadharBackFile)
+        ]);
+
+        addDriverRequest(
+            name,
+            mobile,
+            seats,
+            vehicleNumber,
+            driverPhoto,
+            vehiclePhoto,
+            vehicleFront,
+            vehicleBack,
+            rcFront,
+            rcBack,
+            licenceFront,
+            licenceBack,
+            aadharFront,
+            aadharBack
+        );
+
+        driverRegisterOk.textContent="✓ Driver Request Successfully Submitted.";
+
+        driverRegOtp.reset();
+        driverRegName.value="";
+        driverRegMobile.value="";
+        driverRegSeats.value="";
+        driverRegVehicleNumber.value="";
+        driverRegDriverPhoto.value="";
+        driverRegPhoto.value="";
+        document.getElementById("driverRegVehicleFront").value="";
+        document.getElementById("driverRegVehicleBack").value="";
+        driverRegRCFront.value="";
+        driverRegRCBack.value="";
+        driverRegLicenseFront.value="";
+        driverRegLicenseBack.value="";
+        driverRegAadharFront.value="";
+        driverRegAadharBack.value="";
+        resetRegPreviews();
+
+    }catch(e){
+
+        driverRegisterErr.textContent="Photo upload failed.";
+
+    }
+
+});
+
+ // ---- Driver panel: pending customer bookings ----
+const driverLeadsContainer = document.getElementById('driverLeadsContainer');
+const driverRefreshBtn = document.getElementById('driverRefreshBtn');
+const driverCloseBtn = document.getElementById('driverCloseBtn');
+
+window.driverBookingTab = "pending";
+
+function renderDriverLeads(){
+
+    if(!currentDriver) return;
+
+    const activeTab = window.driverBookingTab || "pending";
+
+    let list = loadBookings();
+
+    if(activeTab === "pending"){
+        if(!currentDriver.onDuty){
+            driverLeadsContainer.innerHTML = `
+              <div class="panel-tabs">
+                <button class="panel-tab active" data-driver-tab="pending">New Booking</button>
+                <button class="panel-tab" data-driver-tab="accepted">Accepted</button>
+                <button class="panel-tab" data-driver-tab="rejected">Rejected</button>
+              </div>
+              <div class="empty-leads">Aap abhi duty par nahi hain. Upar "Duty status" ko ON karein taaki aapki location ke hisaab se nayi bookings yahan dikhein.</div>`;
+            return;
+        }
+        list = list.filter(b => b.status === "pending" && (
+            b.preferredDriverMobile
+              ? b.preferredDriverMobile === currentDriver.mobile
+              : locationMatches(currentDriver.location, b.pickup)
+        ));
+    }else if(activeTab === "accepted"){
+        list = list.filter(b =>
+            b.status === "accepted" &&
+            b.driverMobile === currentDriver.mobile
+        );
+    }else{
+        list = list.filter(b =>
+            b.status === "rejected" &&
+            b.driverMobile === currentDriver.mobile
+        );
+    }
+
+    let html = `
+    <div class="panel-tabs">
+        <button class="panel-tab ${activeTab==="pending"?"active":""}" data-driver-tab="pending">New Booking</button>
+        <button class="panel-tab ${activeTab==="accepted"?"active":""}" data-driver-tab="accepted">Accepted</button>
+        <button class="panel-tab ${activeTab==="rejected"?"active":""}" data-driver-tab="rejected">Rejected</button>
+    </div>
+    `;
+
+    if(list.length===0){
+
+        html += `<div class="empty-leads">Is category mein abhi koi booking nahi hai.</div>`;
+
+        driverLeadsContainer.innerHTML = html;
+
+        return;
+    }
+
+    html += `
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Type</th>
+                <th>Pickup</th>
+                <th>Drop</th>
+                <th>Seats</th>
+                <th>Time</th>
+                <th>${activeTab==="accepted" ? "Ride Stage" : "Status"}</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+
+    list.slice().reverse().forEach(b=>{
+
+        let statusCell;
+
+        if(activeTab==="pending"){
+            statusCell = `<div class="driver-row-actions">
+                    <button class="btn-accept" data-action="accept" data-id="${b.id}">Accept</button>
+                    <button class="btn-reject" data-action="reject" data-id="${b.id}">Reject</button>
+                </div>`;
+        }else if(activeTab==="accepted"){
+            const stage = b.rideStage || "pickup_pending";
+            const navBtn = navigateLink(b.pickup, b.drop);
+            const custLive = liveLocationLink(b.customerLocation, 'Customer');
+            if(stage === "pickup_pending"){
+                statusCell = `<div class="driver-row-actions" style="flex-direction:column; align-items:flex-start;">
+                        <button class="btn-accept" data-stage-action="pickup_confirmed" data-id="${b.id}">Pickup Confirm</button>
+                        ${navBtn}
+                        <div style="margin-top:4px;">${custLive}</div>
+                    </div>`;
+            }else if(stage === "pickup_confirmed"){
+                statusCell = `<div class="driver-row-actions" style="flex-direction:column; align-items:flex-start;">
+                        <button class="btn-accept" data-stage-action="drop_confirmed" data-id="${b.id}">Drop Confirm</button>
+                        ${navBtn}
+                        <div style="margin-top:4px;">${custLive}</div>
+                    </div>`;
+            }else{
+                statusCell = `<span class="badge badge-approved">Ride Complete</span>`;
+            }
+        }else{
+            statusCell = statusBadge(b.status);
+        }
+
+        html += `
+        <tr>
+            <td>${b.name}</td>
+            <td><a class="call-lead" href="tel:+91${b.phone}">${b.phone}</a></td>
+            <td>${rideTypeLabel(b.rideType)}</td>
+            <td>${b.pickup}${mapPinLink(b.pickup, 'Pickup')}</td>
+            <td>${b.drop}${mapPinLink(b.drop, 'Drop')}</td>
+            <td>${b.seats || '-'}</td>
+            <td>${b.time}</td>
+            <td>${statusCell}</td>
+        </tr>
+        `;
+    });
+
+    html += `
+        </tbody>
+    </table>
+    `;
+
+    driverLeadsContainer.innerHTML = html;
+}
+
+driverLeadsContainer.addEventListener("click",function(e){
+
+    const tab=e.target.closest("[data-driver-tab]");
+
+    if(tab){
+
+        window.driverBookingTab=tab.dataset.driverTab;
+
+        renderDriverLeads();
+
+        return;
+    }
+
+    const stageBtn=e.target.closest("[data-stage-action]");
+
+    if(stageBtn){
+
+        updateRideStage(stageBtn.dataset.id, stageBtn.dataset.stageAction);
+
+        renderDriverLeads();
+
+        return;
+    }
+
+    const btn=e.target.closest("[data-action]");
+
+    if(!btn || !currentDriver) return;
+
+    updateBookingStatus(
+        btn.dataset.id,
+        btn.dataset.action==="accept" ? "accepted" : "rejected",
+        currentDriver
+    );
+
+    renderDriverLeads();
+});
+
+driverRefreshBtn.addEventListener("click",renderDriverLeads);
+
+driverCloseBtn.addEventListener("click",function(){
+    driverPanelOverlay.classList.remove("open");
+});
+  // ---- Customer booking status check ----
+  const statusOpenLink = document.getElementById('statusOpenLink');
+  const statusOverlay = document.getElementById('statusOverlay');
+  const statusCheckMobile = document.getElementById('statusCheckMobile');
+  const statusCheckErr = document.getElementById('statusCheckErr');
+  const statusCheckBtn = document.getElementById('statusCheckBtn');
+  const statusCancelBtn = document.getElementById('statusCancelBtn');
+  const statusResultsContainer = document.getElementById('statusResultsContainer');
+
+  function openStatusOverlay(prefillPhone){
+    statusCheckErr.textContent = "";
+    statusResultsContainer.innerHTML = "";
+    statusCheckMobile.value = prefillPhone || "";
+    window.lastStatusMobile = '';
+    statusOverlay.classList.add('open');
+    if(prefillPhone){ renderStatusResults(prefillPhone); }
+  }
+
+  statusOpenLink.addEventListener('click', function(e){
+    e.preventDefault();
+    openStatusOverlay('');
+  });
+  statusCancelBtn.addEventListener('click', () => { statusOverlay.classList.remove('open'); stopAllCustomerLiveLocation(); window.lastStatusMobile = ''; });
+
+  statusCheckMobile.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,10);
+  });
+  statusCheckMobile.addEventListener('keydown', e => { if(e.key === 'Enter') doStatusCheck(); });
+  statusCheckBtn.addEventListener('click', doStatusCheck);
+
+  function doStatusCheck(){
+    const mobile = statusCheckMobile.value.trim();
+    if(!isValidPhone(mobile)){
+      statusCheckErr.textContent = "Sahi 10 ank ka mobile number darj karein.";
+      statusResultsContainer.innerHTML = "";
+      return;
+    }
+    statusCheckErr.textContent = "";
+    renderStatusResults(mobile);
+  }
+
+  function renderStatusResults(mobile){
+    window.lastStatusMobile = mobile;
+    const list = loadBookings().filter(b => b.phone === mobile).slice().reverse();
+    if(list.length === 0){
+      statusResultsContainer.innerHTML = '<div class="empty-leads">Is number se koi booking nahi mili.</div>';
+      return;
+    }
+    statusResultsContainer.innerHTML = list.map(b => {
+      let driverBlock = '';
+      if(b.status === 'accepted'){
+        // Ride chal rahi hai (drop confirm nahi hua) -> is booking ke liye customer ki live location Firebase mein bhejna shuru karo
+        if(b.rideStage !== 'drop_confirmed'){ startCustomerLiveLocation(b.id); }
+        driverBlock = `
+          <div class="driver-info-card">
+            <div class="di-photos">
+              ${b.driverPhoto ? `<img class="zoom-img" src="${b.driverPhoto}" alt="Driver">` : '<div class="no-thumb">No photo</div>'}
+              ${b.vehiclePhoto ? `<img class="zoom-img" src="${b.vehiclePhoto}" alt="Gaadi">` : '<div class="no-thumb">No photo</div>'}
+${b.vehicleFront ? `<img class="zoom-img" src="${b.vehicleFront}" alt="Vehicle Front">` : ''}
+
+${b.vehicleBack ? `<img class="zoom-img" src="${b.vehicleBack}" alt="Vehicle Back">` : ''}
+            </div>
+           <div class="di-text">
+    <b>${b.driverName || 'Driver'}</b>
+
+    <div style="margin-top:6px;">
+        <a href="tel:+91${b.driverMobile}"
+           class="call-lead">
+           📞 +91 ${b.driverMobile}
+        </a>
+    </div>
+
+    ${b.vehicleNumber ? `<span class="plate-badge">${b.vehicleNumber}</span>` : ''}
+    ${b.driverFare ? `<div><span class="fare-badge">₹ ${b.driverFare}</span></div>` : ''}
+    <div style="margin-top:8px;">${liveLocationLink(findDriverLiveLocation(b.driverMobile), 'Driver ki')}</div>
+</div>`;
+      }
+      return `
+        <div class="booking-status-card">
+          <div class="bs-top">
+            <div>
+              <div class="bs-route">${b.pickup || '-'} → ${b.drop || '-'}</div>
+              <div class="bs-time">${rideTypeLabel(b.rideType)}${b.time ? ' · ' + b.time : ''}${b.seats ? ' · ' + b.seats + ' sawari' : ''}</div>
+              <div style="margin-top:6px; display:flex; gap:14px; flex-wrap:wrap;">
+                ${mapPinLink(b.pickup, 'Pickup')}
+                ${mapPinLink(b.drop, 'Drop')}
+              </div>
+            </div>
+            ${statusBadge(b.status)}
+          </div>
+          ${b.status === 'accepted' ? `<div style="margin-top:8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">${rideStageBadge(b)} ${navigateLink(b.pickup, b.drop)}</div>` : ''}
+          ${driverBlock}
+        </div>`;
+    }).join('');
+  }
+
+  [driverLoginOverlay, driverPanelOverlay, statusOverlay].forEach(ov => {
+    ov.addEventListener('click', function(e){
+      if(e.target === ov){
+        ov.classList.remove('open');
+        if(ov === statusOverlay){ stopAllCustomerLiveLocation(); window.lastStatusMobile = ''; }
+      }
+    });
+  });
+const imageZoom=document.getElementById("imageZoom");
+
+const zoomedImage=document.getElementById("zoomedImage");
+
+const closeZoom=document.getElementById("closeZoom");
+
+document.addEventListener("click",function(e){
+
+if(e.target.classList.contains("zoom-img")){
+
+imageZoom.style.display="flex";
+
+zoomedImage.src=e.target.src;
+
+zoomedImage.style.transform="scale(1)";
+
+}
+
+});
+
+let zoom=1;
+
+zoomedImage.addEventListener("wheel",function(e){
+
+e.preventDefault();
+
+zoom+=e.deltaY<0?0.2:-0.2;
+
+if(zoom<1)zoom=1;
+
+if(zoom>6)zoom=6;
+
+zoomedImage.style.transform="scale("+zoom+")";
+
+});
+
+closeZoom.onclick=function(){
+
+imageZoom.style.display="none";
+
+};
+
+imageZoom.onclick=function(e){
+
+if(e.target===imageZoom){
+
+imageZoom.style.display="none";
+
+}
+
+};
+})();
+</script>
+<script>
+  if('IntersectionObserver' in window){
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function(el){ revealObserver.observe(el); });
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in-view'); });
+  }
+</script>
+</body>
+</html>
